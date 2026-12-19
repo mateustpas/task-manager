@@ -16,15 +16,15 @@ import org.springframework.stereotype.Service;
 public class UserDetailsServiceImpl {
 
     @Autowired
-    private UsuarioClient client;
+    private final UsuarioClient client;
 
     // Repositório para acessar dados de usuário no banco de dados
     @Autowired
     private UsuarioRepository usuarioRepository;
 
     public UserDetails carregaDadosUsuario(String email, String token) {
-        UsuarioDTO usuarioDTO = client.buscaUsuarioPorEmail(email, token);
-        return User
+        UsuarioDTO usuarioDTO = client.buscaUsuarioPorEmail(email, token); //Acha o usuário
+        return User   //Transforma o usuário em que achamos num objeto UserDetails
                 .withUsername(usuarioDTO.getEmail())
                 .password(usuarioDTO.getSenha())
                 .build();
