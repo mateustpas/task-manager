@@ -5,6 +5,7 @@ import dev.mateustpas.task_manager.business.dto.TarefasDTO;
 import dev.mateustpas.task_manager.infrastructure.enums.StatusNotificacaoEnum;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.cglib.core.Local;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
